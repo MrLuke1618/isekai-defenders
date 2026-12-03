@@ -25819,7 +25819,7 @@ var MainMenu = ({
               )
             ] })
           ] }),
-          /* @__PURE__ */ jsx10("p", { className: "px-3 py-0.5 rounded-full bg-[#0B1020]/60 backdrop-blur-sm border border-sky-400/20 text-xs sm:text-sm [@media(max-height:450px)]:text-[11px] font-medium tracking-wide text-slate-200/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] text-center shrink-0 pointer-events-none", children: "@2026. Developed by MrLuke1618" })
+          /* @__PURE__ */ jsx10("p", { className: "px-3 py-0.5 rounded-full bg-[#0B1020]/60 backdrop-blur-sm border border-sky-400/20 text-xs sm:text-sm [@media(max-height:450px)]:text-[11px] font-medium tracking-wide text-slate-200/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] text-center shrink-0 pointer-events-none", children: (new Date().getFullYear() > 2026 ? `@2026 - ${new Date().getFullYear()}. Developed by MrLuke1618` : "@2026. Developed by MrLuke1618") })
         ] }) }) }),
         activeModal === "codex" && /* @__PURE__ */ jsx10(
           CodexHelpPanel,
