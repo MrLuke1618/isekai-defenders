@@ -1,12 +1,7 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __esm = (fn, res, err) => function __init() {
-  if (err) throw err[0];
-  try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-  } catch (e) {
-    throw err = [e], e;
-  }
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -21601,6 +21596,15 @@ function speakAsNarrator(opts) {
     gender: STORY_NARRATOR_PROFILE.gender
   });
 }
+function condenseVoiceCue(raw, maxChars = 90) {
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxChars) return clean;
+  const firstSentence = clean.match(/[^.!?]+[.!?]+/)?.[0]?.trim();
+  if (firstSentence && firstSentence.length <= maxChars) return firstSentence;
+  const sliced = clean.slice(0, maxChars);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 30 ? sliced.slice(0, lastSpace) : sliced).trim();
+}
 function startNarration(opts) {
   stopNarration();
   ensureLifecycleListeners();
@@ -21652,7 +21656,8 @@ function startNarration(opts) {
   ensureVoicesListener();
   try {
     const resolvedGender = isStoryNarrator ? "male" : opts.gender ?? getSpeakerGender(opts.speaker, opts.speakerName, opts.roleTag);
-    const utterance = new SpeechSynthesisUtterance(opts.text);
+    const spokenCue = condenseVoiceCue(opts.text, 90);
+    const utterance = new SpeechSynthesisUtterance(spokenCue);
     const voice = isStoryNarrator ? resolveLockedNarratorVoice() : selectVoiceForGender(resolvedGender, opts.speaker);
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || "en-US";
@@ -25819,7 +25824,7 @@ var MainMenu = ({
               )
             ] })
           ] }),
-          /* @__PURE__ */ jsx10("p", { className: "px-3 py-0.5 rounded-full bg-[#0B1020]/60 backdrop-blur-sm border border-sky-400/20 text-xs sm:text-sm [@media(max-height:450px)]:text-[11px] font-medium tracking-wide text-slate-200/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] text-center shrink-0 pointer-events-none", children: (new Date().getFullYear() > 2026 ? `@2026 - ${new Date().getFullYear()}. Developed by MrLuke1618` : "@2026. Developed by MrLuke1618") })
+          /* @__PURE__ */ jsx10("p", { className: "px-3 py-0.5 rounded-full bg-[#0B1020]/60 backdrop-blur-sm border border-sky-400/20 text-xs sm:text-sm [@media(max-height:450px)]:text-[11px] font-medium tracking-wide text-slate-200/90 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] text-center shrink-0 pointer-events-none", children: "@2026. Developed by MrLuke1618" })
         ] }) }) }),
         activeModal === "codex" && /* @__PURE__ */ jsx10(
           CodexHelpPanel,
